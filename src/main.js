@@ -1,18 +1,8 @@
 import { App } from "./core/app";
 import { Screen } from "./screens/screen";
 import { TextButton } from "./widgets/buttons/textbutton";
-import { Column } from "./widgets/layouts/column";
-import { Text } from "./widgets/field/text";
 import { InputField } from "./widgets/field/inputfield";
-import { RadioField } from "./widgets/field/radiofield";
-import {Box} from './widgets/layouts/box'
-import { Select } from "./widgets/field/select";
-import { Option } from "./widgets/field/select";
-import { CheckBox } from "./widgets/field/chechbox";
-import {Stack} from './widgets/layouts/stack';
-import {Row} from './widgets/layouts/row'
-import { RangeSlider } from "./widgets/field/rangeSilder";
-import { TextArea } from "./widgets/field/textarea";
+
 
 
 
@@ -24,38 +14,54 @@ class Home extends Screen {
         }
     }
     build() {
-
-        const box = Row({
-            children:[
-                TextButton({
-                    text:"click",
-                    onEvent:{
-                        click(e){
-                            console.log(e)
-                        }
+        const btn = TextButton({
+            text:"click",
+            onEvent:{
+                click(e){
+                    e.target.textContent = "hahahah"
+                }
+            },
+            visible:true,
+            media:{
+                "(max-width:400px)":{
+                    width:"300px"
+                }
+            },
+            hover:{
+                background:"red"
+            },
+            focus:{
+                color:"red"
+            },
+            active:{
+                background:"green"
+            },
+            animation:{
+                "animation-name":"sbkani",
+                "animation-duration":"3s",
+                "animation-timing-function":"ease",
+                "animation-iteration-count":"3s",
+                "keyframes":{
+                    "from":{
+                        background:"red"
+                    },
+                    "to":{
+                        background:"green"
                     }
-                }),
-                RangeSlider({
-                    onEvent:{
-                        click(e){
-                            console.log(e.target.value)
-                        }
-                    }
-                }),
-                InputField({
-                    placeholder:"Hahah",
-                    onEvent:{
-                        click(e){
-                            console.log(e)
-                        }
-                    }
-                }),
-                TextArea({
-                    rows:"10"
-                })
-            ]
+                }
+            },
+            style:{
+                width:"150px",
+                color:"black"
+            }
+            
         })
-        return box
+        
+        
+        
+
+        
+        return btn
     }
 }
 

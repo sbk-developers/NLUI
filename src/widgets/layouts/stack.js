@@ -1,12 +1,16 @@
-import { core_layout,layoutProps } from "./corelayout";
-import { App } from "../../core/app";
+import { Widget } from "../core_widget";
 
 
-class stack_layout extends core_layout{
+class stack_layout extends Widget{
     constructor(props){
         //call the parent class
-        super(props)
+        super(document.createElement("div"),props)
         
+        if(this.props.children){
+            for(const child of this.props.children){
+                this.element.appendChild(child.element)
+            }
+        }
 
         /** lest create column layout default style */
         let s_style = {
@@ -30,8 +34,10 @@ class stack_layout extends core_layout{
 
 
     }
-    addWidget(){
+    addWidget(widget){
         /** create stack overlay */
+
+        this.element.appendChild(widget.element)
         const chaildren = this.element.children;
 
 
@@ -39,11 +45,14 @@ class stack_layout extends core_layout{
             child.style.gridArea = '1/1'
         }
     }
+    removeWidget(widget){
+        this.element.removeChild(widget.element)
+    }
 }
 
 /** create Stack function for dont use new keyword */
 
-function Stack(props=layoutProps){
+function Stack(props){
     // return full column layout
     return new stack_layout(props)
 }

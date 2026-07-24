@@ -1,35 +1,38 @@
-import { core_layout,layoutProps } from "./corelayout";
-import { App } from "../../core/app";
+import { Widget } from "../core_widget"
 
 
-class box_layout extends core_layout{
-    constructor(props=layoutProps){
+/** lest create Box layout default style */
+const b_style = {
+    display:"flex",
+    gap:"10px",
+    alignItems:"center",
+    justifyContent:"center"
+
+}
+
+class box_layout extends Widget{
+    constructor(props){
         //call the parent class
-        super(props)
-        
-
-        /** lest create Box layout default style */
-        let b_style = {
-            display:"flex",
-            gap:"10px",
-            alignItems:"center",
-            justifyContent:"center"
-
+        super(document.createElement("div"),props,b_style)
+        if(this.props.children){
+            for(const child of this.props.children){
+                this.element.appendChild(child.element)
+            }
         }
-        /**
-         * @typedef {Object.<string,string>} b_style
-         */
-    
+        
+    }
 
-        Object.assign(this.element.style,b_style)
-
-
+    addWidget(widget){
+        this.element.appendChild(widget.element)
+    }
+    removeWidget(widget){
+        this.element.removeChild(widget.element)
     }
 }
 
 /** create Box function for dont use new keyword */
 
-function Box(props=layoutProps){
+function Box(props){
     // return full column layout
     return new box_layout(props)
 }

@@ -1,28 +1,17 @@
-import { core_layout } from "./corelayout";
-import { App } from "../../core/app";
+import { Widget } from "../core_widget";
 
 
-const layoutProps = {
-    children: [],
-    id: "",
-    x_scroll:false,
-    y_scroll:true,
-    text: "",
-    disable: false,
-    onEvent: {
-        click() { },
-        dbclick() { },
-    },
-    style: styleProps
 
-}
-
-class scroll_layout extends core_layout{
+class scroll_layout extends Widget{
     constructor(props){
         //call the parent class
-        super(props)
-        this.p ={...layoutProps,...props};
-        
+        super(document.createElement("div"),props)
+     
+        if(this.props.children){
+            for(const child of this.props.children){
+                this.element.appendChild(child.element)
+            }
+        }
 
         /** lest create column layout default style */
         let sc_style = {
@@ -43,18 +32,24 @@ class scroll_layout extends core_layout{
     /** set and get x scroll control */
     set x_scroll(v){
         
-        this.p.x_scroll = v?true:false;
+        this.props.x_scroll = v?true:false;
         this.element.style.overflowX = v?'auto':'hidden';
     }
     get x_scroll(){
-        return this.p.x_scroll;
+        return this.props.x_scroll;
     }
 
     /** set and get y scroll control */
 
     set y_scroll(v){
-        this.p.y_scroll = v?true:false;
+        this.props.y_scroll = v?true:false;
         this.element.style.overflowY = v?'auto':'hidden';
+    }
+    addWidget(widget){
+        this.element.appendChild(widget.element)
+    }
+    removeWidget(widget){
+        this.element.removeChild(widget.element)
     }
 
 
@@ -62,7 +57,7 @@ class scroll_layout extends core_layout{
 
 /** create ScrollView function for dont use new keyword */
 
-function ScrollView(props=layoutProps){
+function ScrollView(props){
     // return full column layout
     return new scroll_layout(props)
 }

@@ -27,7 +27,7 @@ class check_box extends input_field {
     }
 }
 
-function CheckBox(props = checkboxProps) {
+function CheckBox(props ) {
     return new check_box(props);
 }
 

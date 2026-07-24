@@ -1,61 +1,37 @@
-import { styleProps } from "../styles_props_suggetions";
-import { App } from "../../core/app";
+import { Widget } from "../core_widget";
 
 
-
-// create input field props 
-const inputFieldProps = {
-    id: "",
-    type: "text" ,
-    placeholder: "",
-    name: "",
-    value: "",
-    disable: false,
-    onEvent: {},
-    accept:"",
-    style: styleProps
+const inputStyle = {
+    border:"none",
+    borderBottom:"1px solid blue",
+    background:"transparent",
+    outline:"none"
 }
 
-class input_field {
-    constructor(props) {
-        this.p = { ...inputFieldProps, ...props }
 
-        this.element = document.createElement("input");
-        this.element.type = this.p.type
-        this._disable = this.p.disable;
+class input_field extends Widget {
+    constructor(props) {
+        super(document.createElement("input"),props,inputStyle)
+
+      
+        if(props.type){
+            this.element.type = props.type;
+        }else{
+            this.element.type = "text"
+        }
+      
 
         /** set name to field */
 
-        this.element.name = this.p.name;
+        this.element.name = this.props.name;
         /** set placeholder and value to field */
 
         if(this.element.type === 'file'){
-            this.element.accept = this.p.accept
+            this.element.accept = this.props.accept
         }
 
-        this.element.placeholder = this.p.placeholder;
-        this.element.value = this.p.value || ""
-
-        /***************************** */
-        /** add style to field */
-        Object.assign(this.element.style, this.p.style);
-
-        /** desable and enable field */
-
-        this._disable ? this.element.style.display = "none" : 'block';
-
-        /******************************************* */
-   
-        /** add event to field */
-        for (let [event, handler] of Object.entries(this.p.onEvent || {})) {
-
-            this.element.addEventListener(event, handler)
-        }
-
-        /** register this widget to ids */
-
-        this.p.id ? App.ids.register(this.p.id, this) : null;
-
+        this.element.placeholder = this.props.placeholder;
+        this.element.value = this.props.value || ""
 
     }
 
@@ -63,60 +39,27 @@ class input_field {
 
         if(this.element.type === 'file'){
             this.element.accept = v;
-            this.p.accept = v;
+            this.props.accept = v;
         }
     }
     get accept(){
         return this.element.accept
     }
     set name(v) {
-        this.p.name = v;
+        this.props.name = v;
         this.element.name = v;
     }
     get name() {
         return this.element.name
     }
     set type(v) {
-        this.p.type = v;
+        this.props.type = v;
         this.element.type = v;
     }
     get type() {
         return this.element.type
     }
-    set disable(f) {
-        /** desable and enable field */
-        this._disable = f ? true : false
-
-        this.element.style.display = f ? 'none' : 'block';
-    }
-
-    get disable() {
-        //** return true if field it desable else false */
-        return this._disable ? true : false
-    }
-    /** set style to field */
-
-    set style(style = styleProps) {
-        /** set style */
-        Object.assign(this.element.style, style);
-    }
-
-    get style() {
-        return this.element.style
-    }
-
-    set id(id) {
-
-        /** register this widget to ids  */
-        id ? App.ids.register(id, this) : null;
-        id ? this.p.id = id : this.p.id = this.p.id;
-    }
-    /** set event to field */
-    onEvent(event, handler) {
-
-        this.element.addEventListener(event, handler);
-
-    }
+    
     /** set and get field value */
     set value(v) {
         this.p.value = v;
@@ -139,7 +82,7 @@ class input_field {
 
 /** create InputField function for dont use new keyword */
 
-function InputField(props = inputFieldProps) {
+function InputField(props ) {
     /** return full input field */
 
     return new input_field(props)

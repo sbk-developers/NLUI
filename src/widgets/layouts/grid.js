@@ -1,44 +1,35 @@
-import { core_layout} from "./corelayout";
-import { App } from "../../core/app";
+import { Widget } from "../core_widget";
 
 
-const layoutProps = {
-    children: [],
-    id: "",
-    text: "",
-    cols:3,
-    disable: false,
-    onEvent: {
-        click() { },
-        dbclick() { },
-    },
-    style: styleProps
 
+/** lest create column layout default style */
+const g_style = {
+    display:"grid",
+    
+    gridTemplateRows:'auto',
+    gap:"10px",
+    
 }
 
-class grid_layout extends core_layout{
+class grid_layout extends Widget{
     constructor(props){
         //call the parent class
-        super(props);
+        super(document.createElement("div"),props,g_style);
         this._cols = props.cols;
         
-
-        /** lest create column layout default style */
-        let g_style = {
-            display:"grid",
-            gridTemplateColumns: `repeat(${this._cols},1fr)`,
-            gridTemplateRows:'auto',
-            gap:"10px",
-            
+        this.element.style.gridTemplateColumns = `repeat(${this._cols},1fr)`;
+        if(this.props.children){
+            for(const child of this.props.children){
+                this.element.appendChild(child.element)
+            }
         }
-        /**
-         * @typedef {Object.<string,string>} g_style
-         */
-    
-
-        Object.assign(this.element.style,g_style);
-
-
+   
+    }
+    addWidget(widget){
+        this.element.appendChild(widget.element)
+    }
+    removeWidget(widget){
+        this.element.removeChild(widget.element)
     }
     get cols(){
         return this._cols;
@@ -52,7 +43,7 @@ class grid_layout extends core_layout{
 
 /** create Grid function for dont use new keyword */
 
-function Grid(props=layoutProps){
+function Grid(props){
     // return full column layout
     return new grid_layout(props)
 }

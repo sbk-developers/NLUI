@@ -1,36 +1,39 @@
-import { core_layout,layoutProps } from "./corelayout";
-import { App } from "../../core/app";
+import { Widget } from "../core_widget"
 
 
-class row_layout extends core_layout{
+/** lest create column layout default style */
+const r_style = {
+    display:"flex",
+    flexDirection:"row",
+    gap:"10px",
+    alignItems:"center",
+    justifyContent:"flex-start"
+
+}
+
+class row_layout extends Widget{
     constructor(props){
         //call the parent class
-        super(props)
-        
-
-        /** lest create column layout default style */
-        let r_style = {
-            display:"flex",
-            flexDirection:"row",
-            gap:"10px",
-            alignItems:"center",
-            justifyContent:"flex-start"
-
+        super(document.createElement("div"),props,r_style)
+        if(this.props.children){
+            for(const child of this.props.children){
+                this.element.appendChild(child.element)
+            }
         }
-        /**
-         * @typedef {Object.<string,string>} r_style
-         */
-    
-
-        Object.assign(this.element.style,r_style)
-
 
     }
+    addWidget(widget){
+        this.element.appendChild(widget.element)
+    }
+    removeWidget(widget){
+        this.element.removeChild(widget.element)
+    }
+
 }
 
 /** create Row function for dont use new keyword */
 
-function Row(props=layoutProps){
+function Row(props){
     // return full column layout
     return new row_layout(props)
 }

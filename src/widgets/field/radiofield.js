@@ -1,24 +1,15 @@
-import { input_field } from "./inputfield";
-import { styleProps } from "../styles_props_suggetions";
+import { Widget } from "../core_widget";
 
-const radioProps = {
-    id: "",
-    name: "",
-    value: "",
-    checked: false,
-    disable: false,
-    onEvent: {},
-    style: styleProps
-};
 
-class radio_field extends input_field {
+
+class radio_field extends Widget {
     constructor(props) {
-        const mergedProps = { ...radioProps, ...props };
-        super(mergedProps);
+
+        super(document.createElement("input"),props);
 
         this.element.type = "radio";
-        if (this.p.name) this.element.name = this.p.name;
-        this.element.checked = Boolean(this.p.checked);
+        if (this.props.name) this.element.name = this.props.name;
+        this.element.checked = Boolean(this.props.checked);
     }
 
     set checked(val) {
@@ -28,9 +19,17 @@ class radio_field extends input_field {
     get checked() {
         return this.element.checked;
     }
+
+    set name(v){
+        this.element.name = v;
+        this.props.name = v;
+    }
+    get name(){
+        return this.element.name
+    }
 }
 
-function RadioField(props = radioProps) {
+function RadioField(props ) {
     return new radio_field(props);
 }
 
