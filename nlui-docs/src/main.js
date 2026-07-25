@@ -117,7 +117,7 @@ class Home extends Screen {
                   }
                 }),
                 Text({
-                  text: baseUrl,
+                  text:"home",
                   style: {
                     fontSize: "20px"
                   }
