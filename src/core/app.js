@@ -4,11 +4,12 @@ import { _theme } from "./themes/theme";
 
 
 class App{
-    constructor({routes}){
+    constructor({home,routes}){
 
         /** create home and route this class */
       
         this.routes = routes
+        this.home = home
 
         
     }
@@ -37,7 +38,8 @@ class App{
         /************************* */
         /**  create screen build and config logic */
         const path = location.pathname;
-        var Screen = this.routes[path]
+        var Screen = this.routes?this.routes[path]:this.home
+        
         
         Screen = new Screen();
         const config = Screen.config();

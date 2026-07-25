@@ -1,13 +1,13 @@
 import { App, Text, TextButton, IconButton, Icons, Image, InputField, TopAppBar, TextArea, RadioField, RangeSlider, Row, Screen, ScrollView, Select, Stack, Box, Colors, Column, ListView, ListItem, Toggle } from 'nlui/main'
 
-
+const baseUrl = import.meta.env.BASE_URL
 App.Theme.set_theme("Light")
 
 class Home extends Screen {
   config() {
     return {
       title: "NLUI | Native Like User Interface ",
-      favicon: "/favicon2.png"
+      favicon: `${baseUrl}src/favicon2.png`
     }
   }
   build() {
@@ -19,6 +19,7 @@ class Home extends Screen {
 
       }
     })
+
 
     const topBar = TopAppBar({
       leftIcon: Icons.lineMenu,
@@ -186,7 +187,7 @@ class Home extends Screen {
       style: {
         width: "100%",
         height: "500px",
-        backgroundImage: "url('/nlui_logo.png')",
+        backgroundImage: `url('${baseUrl}src/nlui_logo.png')`,
         backgroundSize: "cover",
         position: "fixed",
         top: "62px",
@@ -247,9 +248,9 @@ class Home extends Screen {
 
 
 const app = new App({
-
+  home:Home,
   routes: {
-    "/": Home
+    "/NLUI/": Home
   }
 })
 
