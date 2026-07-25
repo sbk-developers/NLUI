@@ -1,5 +1,5 @@
 import { Widget } from "../core_widget";
-
+import { styleProps } from "../styles_props_suggetions";
 
 const inputStyle = {
     border:"none",
@@ -82,7 +82,7 @@ class input_field extends Widget {
 
 /** create InputField function for dont use new keyword */
 
-function InputField(props ) {
+function InputField(props ={style:styleProps}) {
     /** return full input field */
 
     return new input_field(props)

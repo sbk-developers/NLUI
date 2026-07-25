@@ -1,9 +1,15 @@
 import { App } from "../core/app";
 import { genarateClassName,createStyle ,createMediaScreen,createAnimation} from "../core/css_manager";
+import { styleProps } from "./styles_props_suggetions";
+
+
+
+
 
 export class Widget{
     constructor(element,props={},defaultStyle={}){
         /** create main element */
+        
         this.element = element;
         this.props = props;
         const style = {...defaultStyle,...this.props.style}
@@ -11,6 +17,9 @@ export class Widget{
         this.className = genarateClassName()
         this.element.className = this.className;
         this.styleTag = document.createElement("style")
+        this.style = this.element.style
+
+        
 
         document.head.appendChild(this.styleTag)
 
@@ -21,15 +30,18 @@ export class Widget{
             active:props.active,
             focus:props.focus
         })
+        this.updateStyle()
 
         /** set media screen control */
         if(this.props.media){
         this.styleTag.textContent += createMediaScreen(this.className,props.media)
+        this.updateStyle()
         }
         /** set animation */
 
         if(this.props.animation){
             this.styleTag.textContent += createAnimation(this.className,props.animation)
+            this.updateStyle()
         }
    
         
@@ -49,13 +61,8 @@ export class Widget{
 
         }
 
-        /** check style to add */
-        if(props.style){
-            this.style = props.style;
-            Object.assign(this.element.style,this.style)
-            
-
-        }
+       
+        
         /** check visible to hide and show */
         if(props.visible === false){
             this.hide();
@@ -71,30 +78,36 @@ export class Widget{
     }
     /** set animation */
 
-    set animation(v){
+    set animation(v=styleProps){
 
-        this.styleTag.textContent += createAnimation(this.className,v)
+        this.styleTag.textContent += createAnimation(this.className,v);
+        this.updateStyle()
         // console.log(createAnimation(this.className,v))
     }
     /** set media screen */
-    set media(v){
-        this.styleTag.textContent += createMediaScreen(this.className,{media:v})
+    set media(v=styleProps){
+        this.styleTag.textContent += createMediaScreen(this.className,v);
+        this.updateStyle()
     }
     /** set hover efect */
 
-    set hover(v){
+    set hover(v=styleProps){
 
-        this.styleTag.textContent += createStyle(this.className,{hover:v})
+        this.styleTag.textContent += createStyle(this.className,{hover:v});
+        this.updateStyle()
     }
     /** set active efect*/
-    set active(v){
-        this.styleTag.textContent += createStyle(this.className,{active:v})
+    set active(v=styleProps){
+        this.styleTag.textContent += createStyle(this.className,{active:v});
+        this.updateStyle()
     }
     /** set focus efect */
 
-    set focus(v){
+    set focus(v=styleProps){
         this.styleTag.textContent += createStyle(this.className,{focus:v})
+        this.updateStyle()
     }
+    
     /** set id to element */
 
     setID(id){
@@ -103,10 +116,17 @@ export class Widget{
     }
 
     /** set style to element */
-    setStyle(style){
-        Object.assign(this.style,style)
-        Object.assign(this.element.style,style)
+    setStyle(style=styleProps){
+        if(this.props.style){
+            this.styleTag.textContent = createStyle(this.className,{style:this.props.style})
+        }
+        this.styleTag.textContent += createStyle(this.className,{style:style})
+        this.updateStyle()
         
+    }
+
+    updateStyle(){
+        this.style = this.element.style
     }
     /** create event handler to handle event */
     onEvent(event,handler){
@@ -121,6 +141,14 @@ export class Widget{
 
     show(){
         this.element.style.display = "";
+    }
+    
+
+    onMount(){
+        //pass
+    }
+    onUnmount(){
+        // pass 
     }
 
 }

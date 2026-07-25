@@ -1,5 +1,5 @@
 import { Widget } from "../core_widget";
-
+import { styleProps } from "../styles_props_suggetions";
 
 
 
@@ -77,7 +77,7 @@ class range_slider  extends Widget{
 
 /** create RangeSlider function for dont use new keyword */
 
-function RangeSlider(props) {
+function RangeSlider(props={style:styleProps}) {
     /** return full range slider */
 
     return new range_slider(props)

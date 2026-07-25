@@ -1,11 +1,11 @@
 import { Widget } from "../core_widget"
-
+import { styleProps } from "../styles_props_suggetions"
 
 /** lest create Box layout default style */
 const b_style = {
     display:"flex",
     gap:"10px",
-    alignItems:"center",
+    alignItems:"flex-start",
     justifyContent:"center"
 
 }
@@ -23,16 +23,18 @@ class box_layout extends Widget{
     }
 
     addWidget(widget){
-        this.element.appendChild(widget.element)
+        this.element.appendChild(widget.element);
+        widget.onMount();
     }
     removeWidget(widget){
-        this.element.removeChild(widget.element)
+        this.element.removeChild(widget.element);
+        widget.onUnmount()
     }
 }
 
 /** create Box function for dont use new keyword */
 
-function Box(props){
+function Box(props={style:styleProps}){
     // return full column layout
     return new box_layout(props)
 }

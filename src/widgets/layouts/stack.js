@@ -1,5 +1,5 @@
 import { Widget } from "../core_widget";
-
+import { styleProps } from "../styles_props_suggetions";
 
 class stack_layout extends Widget{
     constructor(props){
@@ -44,15 +44,17 @@ class stack_layout extends Widget{
         for(let child of chaildren){
             child.style.gridArea = '1/1'
         }
+        widget.onMount()
     }
     removeWidget(widget){
-        this.element.removeChild(widget.element)
+        this.element.removeChild(widget.element);
+        widget.onUnmount()
     }
 }
 
 /** create Stack function for dont use new keyword */
 
-function Stack(props){
+function Stack(props={style:styleProps}){
     // return full column layout
     return new stack_layout(props)
 }

@@ -1,5 +1,5 @@
 import { Widget } from "../core_widget"
-
+import { styleProps } from "../styles_props_suggetions"
 
 /** lest create column layout default style */
 const c_style = {
@@ -18,23 +18,26 @@ class column_layout extends Widget{
         super(document.createElement("div"),props,c_style)
         if(this.props.children){
             for(const child of this.props.children){
-                this.element.appendChild(child.element)
+                this.addWidget(child)
+                
             }
         }
  
     }
 
     addWidget(widget){
-        this.element.appendChild(widget.element)
+        this.element.appendChild(widget.element);
+        widget.onMount();
     }
     removeWidget(widget){
-        this.element.removeChild(widget.element)
+        this.element.removeChild(widget.element);
+        widget.onUnmount()
     }
 }
 
 /** create Column function for dont use new keyword */
 
-function Column(props){
+function Column(props={style:styleProps}){
     // return full column layout
     return new column_layout(props)
 }

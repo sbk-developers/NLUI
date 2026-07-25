@@ -1,5 +1,5 @@
 import { Widget } from "../core_widget";
-
+import { styleProps } from "../styles_props_suggetions";
 
 
 /** lest create column layout default style */
@@ -26,10 +26,12 @@ class grid_layout extends Widget{
    
     }
     addWidget(widget){
-        this.element.appendChild(widget.element)
+        this.element.appendChild(widget.element);
+        widget.onMount()
     }
     removeWidget(widget){
-        this.element.removeChild(widget.element)
+        this.element.removeChild(widget.element);
+        widget.onUnmount()
     }
     get cols(){
         return this._cols;
@@ -43,7 +45,7 @@ class grid_layout extends Widget{
 
 /** create Grid function for dont use new keyword */
 
-function Grid(props){
+function Grid(props={style:styleProps}){
     // return full column layout
     return new grid_layout(props)
 }

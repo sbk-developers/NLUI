@@ -1,5 +1,5 @@
 import { Widget } from "../core_widget"
-
+import { styleProps } from "../styles_props_suggetions"
 
 /** lest create column layout default style */
 const r_style = {
@@ -23,17 +23,19 @@ class row_layout extends Widget{
 
     }
     addWidget(widget){
-        this.element.appendChild(widget.element)
+        this.element.appendChild(widget.element);
+        widget.onMount()
     }
     removeWidget(widget){
-        this.element.removeChild(widget.element)
+        this.element.removeChild(widget.element);
+        widget.onUnmount()
     }
 
 }
 
 /** create Row function for dont use new keyword */
 
-function Row(props){
+function Row(props={style:styleProps}){
     // return full column layout
     return new row_layout(props)
 }

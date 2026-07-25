@@ -1,16 +1,18 @@
 
 import { IDRegister } from "./registration/id_register";
+import { _theme } from "./themes/theme";
 
 
 class App{
-    constructor({home,routes}){
+    constructor({routes}){
 
         /** create home and route this class */
-        this.home = home;
-        this.routes = routes?routes:{home:home};
+      
+        this.routes = routes
 
         
     }
+    static Theme = new _theme()
 
     
     /** create id registration class */
@@ -22,8 +24,10 @@ class App{
         /** configure  gived title and favicon and more  */
         document.title = config.title;
         var link = document.createElement("link");
-        link.rel = "favicon/icon";
+        link.rel = "icon";
         link.href = config.favicon;
+        
+        document.head.appendChild(link)
     }
 
     run(){
@@ -33,7 +37,8 @@ class App{
         /************************* */
         /**  create screen build and config logic */
         const path = location.pathname;
-        var Screen = this.routes[path]? this.routes: this.home || this.home;
+        var Screen = this.routes[path]
+        
         Screen = new Screen();
         const config = Screen.config();
         const build = Screen.build();
@@ -48,6 +53,7 @@ class App{
         if(!build) throw new Error("build must return a widget")
 
         const mainElement = document.body;
+        mainElement.innerHTML = ""
 
         mainElement.appendChild(build.element)
 
@@ -61,8 +67,23 @@ class App{
         }
         
         `
+        document.head.appendChild(st)
 
 
+
+    }
+    resetAllDefaultStyle(){
+        const st = document.createElement("style")
+
+        st.innerHTML = `
+        *{
+            overflow:hidden;
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+        `
+        document.head.appendChild(st)
 
     }
 }

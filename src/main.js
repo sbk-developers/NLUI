@@ -1,72 +1,35 @@
 import { App } from "./core/app";
 import { Screen } from "./screens/screen";
 import { TextButton } from "./widgets/buttons/textbutton";
-import { InputField } from "./widgets/field/inputfield";
+import {IconButton} from './widgets/buttons/iconbutton'
+import {Icons} from './core/icons/iconlist'
+import {Image} from './widgets/medias/images'
+import { Video } from "./widgets/medias/videos";
+import { Audio } from "./widgets/medias/audios";
+import { TopAppBar } from "./lib/navigation/navigation";
+import {Navigator} from './core/navigator/navigator'
+import { Row } from "./widgets/layouts/row";
+import {Grid} from './widgets/layouts/grid';
+import {Stack} from './widgets/layouts/stack';
+import {ScrollView} from './widgets/layouts/scroll';
+import {Column} from './widgets/layouts/column';
+import {Box} from './widgets/layouts/box';
+import { Text } from "./widgets/field/text";
+import {InputField} from './widgets/field/inputfield'
+import {CheckBox} from './widgets/field/chechbox'
+import {RadioField} from './widgets/field/radiofield'
+import {RangeSlider} from './widgets/field/rangeSilder'
+import {Select} from './widgets/field/select'
+import {TextArea} from './widgets/field/textarea'
+import { ListItem } from "./widgets/listView/list_item";
+import { ListView } from "./widgets/listView/list_view";
+// import {Theme} from './core/themes/theme';
+import { Colors } from "./lib/color/color_list";
+import { Toggle } from "./lib/toggle";
+
+export {App,Screen,Text,TextArea,TextButton,TopAppBar,IconButton,Icons,Image,InputField,CheckBox,RadioField,RangeSlider,Row,ScrollView,Select,Grid,Box,Stack,Column,ListItem,ListView,Navigator,Video,Audio,Colors,Toggle}
 
 
 
 
 
-class Home extends Screen {
-    config() {
-        return {
-            title: "sbk"
-        }
-    }
-    build() {
-        const btn = TextButton({
-            text:"click",
-            onEvent:{
-                click(e){
-                    e.target.textContent = "hahahah"
-                }
-            },
-            visible:true,
-            media:{
-                "(max-width:400px)":{
-                    width:"300px"
-                }
-            },
-            hover:{
-                background:"red"
-            },
-            focus:{
-                color:"red"
-            },
-            active:{
-                background:"green"
-            },
-            animation:{
-                "animation-name":"sbkani",
-                "animation-duration":"3s",
-                "animation-timing-function":"ease",
-                "animation-iteration-count":"3s",
-                "keyframes":{
-                    "from":{
-                        background:"red"
-                    },
-                    "to":{
-                        background:"green"
-                    }
-                }
-            },
-            style:{
-                width:"150px",
-                color:"black"
-            }
-            
-        })
-        
-        
-        
-
-        
-        return btn
-    }
-}
-
-const app = new App({
-    home: Home
-})
-
-app.run()

@@ -1,15 +1,8 @@
 import { Widget } from "../core_widget";
+import { styleProps } from "../styles_props_suggetions";
 
-// const textAreaProps = {
-//     id: "",
-//     placeholder: "",
-//     value: "",
-//     rows: 4,
-//     cols: 30,
-//     disable: false,
-//     onEvent: {},
-//     style: styleProps
-// };
+
+
 
 class text_area extends Widget {
     constructor(props) {
@@ -50,8 +43,8 @@ class text_area extends Widget {
     }
 }
 
-function TextArea(props = textAreaProps) {
+function TextArea(props = {style:styleProps}) {
     return new text_area(props);
 }
 
-export { TextArea, text_area, textAreaProps };
+export { TextArea };

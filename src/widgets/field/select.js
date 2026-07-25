@@ -1,28 +1,7 @@
 import { Widget } from "../core_widget";
+import { styleProps } from "../styles_props_suggetions";
 
 
-
-// create select props 
-// const selectProps = {
-//     id: "",
-//     options: [],
-//     name: "",
-//     value: "",
-//     disable: false,
-//     onEvent: {},
-//     style: styleProps
-// }
-
-// /** create option props  */
-// const optionProps = {
-//     id: "",
-//     text: "",
-//     value: "",
-//     disable:false,
-//     onEvent:{},
-//     style:styleProps
-
-// }
 
 class select extends Widget{
     constructor(props) {
@@ -119,7 +98,7 @@ function Option(props) {
 
 /** create Select function for dont use new keyword */
 
-function Select(props ) {
+function Select(props={style:styleProps}) {
     /** return full select */
 
     return new select(props)

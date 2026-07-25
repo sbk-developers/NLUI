@@ -1,22 +1,16 @@
 import { Widget } from "../core_widget";
-
-// const textProps = {
-//     id:"",
-//     text:"",
-//     disable:false,
-//     onEvent:{},
-//     style:styleProps
-// }
+import { styleProps } from "../styles_props_suggetions";
 
 
 
 
 class _text extends Widget{
     constructor(props){
-        super(document.createElement("span"))
+        super(document.createElement("span"),props)
         /** set textContent to text */
 
         this.element.textContent = this.props.text
+       
 
         /***************************** */
         
@@ -35,8 +29,9 @@ class _text extends Widget{
 
 /** create Text function for dont use new keyword */
 
-function Text(props){
+function Text(props={style:styleProps}){
     /** return full text field */
+    
     return new _text(props)
 }
 

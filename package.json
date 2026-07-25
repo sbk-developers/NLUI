@@ -1,8 +1,18 @@
 {
   "name": "nlui",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0-beta.1",
+  "description": "Native Like User Interface",
   "type": "module",
+  "license":"MIT",
+  "author": "SBK Developer (sobuj sorker)",
+  "keywords": [
+    "ui",
+    "framework",
+    "javascript",
+    "nlui",
+    "Native Like User Interface"
+  ],
+  
   "scripts": {
     "dev": "vite",
     "build": "vite build",

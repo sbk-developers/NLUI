@@ -1,5 +1,5 @@
 import { Widget } from "../core_widget";
-
+import { styleProps } from "../styles_props_suggetions";
 
 
 class radio_field extends Widget {
@@ -29,8 +29,8 @@ class radio_field extends Widget {
     }
 }
 
-function RadioField(props ) {
+function RadioField(props ={style:styleProps} ) {
     return new radio_field(props);
 }
 
-export { RadioField, radio_field, radioProps };
+export { RadioField};

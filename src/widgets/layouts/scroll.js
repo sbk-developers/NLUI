@@ -1,5 +1,5 @@
 import { Widget } from "../core_widget";
-
+import { styleProps } from "../styles_props_suggetions";
 
 
 class scroll_layout extends Widget{
@@ -46,10 +46,13 @@ class scroll_layout extends Widget{
         this.element.style.overflowY = v?'auto':'hidden';
     }
     addWidget(widget){
-        this.element.appendChild(widget.element)
+        this.element.appendChild(widget.element);
+        widget.onMount()
     }
     removeWidget(widget){
-        this.element.removeChild(widget.element)
+        this.element.removeChild(widget.element);
+        widget.onUnmount()
+
     }
 
 
@@ -57,7 +60,7 @@ class scroll_layout extends Widget{
 
 /** create ScrollView function for dont use new keyword */
 
-function ScrollView(props){
+function ScrollView(props={style:styleProps}){
     // return full column layout
     return new scroll_layout(props)
 }

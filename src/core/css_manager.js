@@ -15,16 +15,16 @@ function objectToCss(obj={}){
 function createStyle(className,props){
     let css = "";
     if(props.style){
-        css +=`.${className}{${objectToCss(props.style)}}`
+        css +=`.${className}{${objectToCss(props.style)}}\n`
     }
     if(props.hover){
-        css +=`.${className}:hover{${objectToCss(props.hover)}}`
+        css +=`.${className}:hover{${objectToCss(props.hover)}}\n`
     }
     if(props.active){
-        css +=`.${className}:active{${objectToCss(props.active)}}`
+        css +=`.${className}:active{${objectToCss(props.active)}}\n`
     }
     if(props.focus){
-        css +=`.${className}:focus{${objectToCss(props.focus)}}`
+        css +=`.${className}:focus{${objectToCss(props.focus)}}\n`
     }
     
 

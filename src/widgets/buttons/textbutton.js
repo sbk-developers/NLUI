@@ -1,5 +1,5 @@
 import { Widget } from "../core_widget";
-
+import { styleProps } from "../styles_props_suggetions";
 
 
 const buttonStyle = {
@@ -38,7 +38,7 @@ class text_button extends Widget{
 
 /** define TextButton function for dont use new keyword */
 
-function TextButton(props){
+function TextButton(props={style:styleProps}){
     return new text_button(props)
 }
 export {TextButton}
