@@ -9,6 +9,7 @@ class Home extends Screen {
       title: "NLUI | Native Like User Interface ",
       favicon: `${baseUrl}src/favicon2.png`
     }
+    
   }
   build() {
     const mainScreen = Box({
@@ -116,7 +117,7 @@ class Home extends Screen {
                   }
                 }),
                 Text({
-                  text: "home",
+                  text: baseUrl,
                   style: {
                     fontSize: "20px"
                   }
