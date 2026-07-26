@@ -6,7 +6,7 @@ import { App } from "../../core/app";
 
 class _top_app_bar {
     constructor(props = {}) {
-        console.log("TopAppBar Created", this);
+        
         this.props = props;
 
         this.nav = Row();
@@ -15,14 +15,14 @@ class _top_app_bar {
             height: "60px",
             width: "100%",
             position: "sticky",
-            backgroundColor: App.Theme.Colors.secondery,
+            backgroundColor: "var(--secondery)",
             justifyContent: "space-between",
             alignItems: "center",
             display: "flex",
             top: "0",
             zIndex: "1000",
             transition: "background 0.3s ease",
-            color:App.Theme.Colors.text,
+            color:"var(--text)",
             ...(props.style || {})
         });
 
@@ -51,7 +51,7 @@ class _top_app_bar {
 
             this.title.setStyle({
                 fontSize: "20px",
-                color: App.Theme.Colors.text,
+                color: "var(--text)",
                 ...(props.titleStyle || {})
             });
             this.title.media = {
@@ -71,7 +71,7 @@ class _top_app_bar {
             this.links = ListView();
 
             this.links.setStyle({
-                backgroundColor: App.Theme.Colors.primary,
+                backgroundColor: "var(--primary)",
                 height: "80%",
                 width: "70%",
                 borderRadius: "5px",
@@ -97,7 +97,7 @@ class _top_app_bar {
                 props.rightIcon,
                 props.rightIconAction
             );
-                console.log("right icon")
+                
             this.nav.addWidget(this.rightIcon);
             this.rightIcon.media = {
                 "(max-width:480px)":{
@@ -121,7 +121,7 @@ class _top_app_bar {
             justifyContent: "center",
             borderRadius: "50%",
             cursor: "pointer",
-            color:App.Theme.Colors.text
+            color:"var(--text)"
         });
 
         button.icon = icon;
@@ -140,6 +140,12 @@ class _top_app_bar {
 
     get id() {
         return this.props.id;
+    }
+    setLeftIcon(i){
+        this.leftIcon.icon = i;
+    }
+    setRightIcon(i){
+        this.rightIcon.icon = i;
     }
 
     leftIconAction(event, handler) {

@@ -18,6 +18,7 @@ export class Widget{
         this.element.className = this.className;
         this.styleTag = document.createElement("style")
         this.style = this.element.style
+        this.__visible = true
 
         
 
@@ -66,6 +67,10 @@ export class Widget{
         /** check visible to hide and show */
         if(props.visible === false){
             this.hide();
+            this.__visible = false
+        }else{
+            this.show();
+            this.__visible = true
         }
         /** check event  */
         if(this.props.onEvent){
@@ -136,13 +141,26 @@ export class Widget{
     /** set hide and show */
     hide(){
         this.element.style.display = 'none';
-        console.log(this.element)
+        this.__visible = false
     }
 
     show(){
         this.element.style.display = "";
+        this.__visible = true
     }
     
+    toggleVisible(){
+
+        this.element.style.display = this.__visible?"":"none"
+    }
+
+    clearContent(){
+        this.element.innerHTML = ""
+    }
+
+    click(){
+        this.element.click()
+    }
 
     onMount(){
         //pass

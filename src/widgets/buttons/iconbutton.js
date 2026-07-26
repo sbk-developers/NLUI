@@ -58,7 +58,7 @@ class icon_button extends Widget {
             svg.style.width = size;
             svg.style.height = size;
             
-            console.log(size)
+           
 
             
         }

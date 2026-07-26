@@ -1,7 +1,7 @@
 import { App, Text, TextButton, IconButton, Icons, Image, InputField, TopAppBar, TextArea, RadioField, RangeSlider, Row, Screen, ScrollView, Select, Stack, Box, Colors, Column, ListView, ListItem, Toggle } from 'nlui/main'
 
 const baseUrl = import.meta.env.BASE_URL
-App.Theme.set_theme("Light")
+
 
 class Home extends Screen {
   config() {
@@ -15,7 +15,7 @@ class Home extends Screen {
       style: {
         height: "100vh",
         width: "100vw",
-        alignItems: "flex-start", color: App.Theme.Colors.text
+        alignItems: "flex-start", color: "var(--text)"
 
       }
     })
@@ -24,7 +24,7 @@ class Home extends Screen {
     const topBar = TopAppBar({
       leftIcon: Icons.lineMenu,
       title: "NLUI Documentation",
-      rightIcon: Icons.profile,
+      rightIcon: (App.Theme.currentTheme()) === "Dark" ? Icons.sun : Icons.moon,
 
       linkItems: [
         InputField({
@@ -36,7 +36,7 @@ class Home extends Screen {
             border: "none",
             outline: "none",
             borderRadius: "5px",
-            background: "rgba(100,100,100,0.2)",
+            background: "rgba(200,200,200,0.1)",
             fontSize: "20px",
             paddingLeft: "8px",
             paddingRight: "8px"
@@ -55,10 +55,10 @@ class Home extends Screen {
           text: "Search",
           style: {
             height: "100%",
-            width: "18%",
+            width: "20%",
             background: "#dd5500",
             cursor: "pointer",
-            color: App.Theme.Colors.text,
+            color: "var(--text)",
             fontSize: "20px"
           },
           media: {
@@ -92,7 +92,7 @@ class Home extends Screen {
       y_scroll: true,
       style: {
         width: "220px",
-        background: App.Theme.Colors.secondery,
+        background: "var(--secondery)",
         position: "absolute",
         left: "0",
         top: "62px",
@@ -154,12 +154,15 @@ class Home extends Screen {
     })
 
     topBar.leftIconAction("click", () => {
+      let checker = Toggle()
       slider.setStyle({
-        display: Toggle() ? "grid" : "none",
+        display: checker ? "grid" : "none",
         borderRadius: "5px",
         transition: "transfrom 3s",
         zIndex: "1000"
       });
+
+
       slider.animation = {
         "animation-name": "sliderani",
         "animation-duration": "0.5s",
@@ -175,9 +178,29 @@ class Home extends Screen {
 
       }
 
+      topBar.setLeftIcon(checker ? Icons.close : Icons.lineMenu)
+
     })
 
     mainScreen.addWidget(slider)
+    /************************************ */
+    topBar.rightIconAction("click", () => {
+
+      if (App.Theme.currentTheme() === 'Dark') {
+
+        App.Theme.set_theme("Light")
+        console.log("light set")
+        // window.app.run()
+        topBar.setRightIcon(Icons.moon);
+      }
+      else {
+
+        App.Theme.set_theme("Dark")
+        console.log("dark set")
+        // window.app.run()
+        topBar.setRightIcon(Icons.sun);
+      }
+    })
     /************************************************************ */
 
     /** Main body design */
@@ -195,7 +218,7 @@ class Home extends Screen {
         display: "grid",
         alignContent: "center",
         backgroundPosition: "center",
-        justifyItems:"center"
+        justifyItems: "center"
 
 
 
@@ -207,30 +230,30 @@ class Home extends Screen {
           style: {
             padding: "12px 15px",
             background: "rgba(1,200,1,0.2)",
-            color:"black",
-            cursor:"pointer",
-            maxWidth:"120px",
-            zIndex:"10"
+            color: "black",
+            cursor: "pointer",
+            maxWidth: "120px",
+            zIndex: "10"
           },
-          hover:{
-            background:"rgba(1,200,1,0.8)"
+          hover: {
+            background: "rgba(1,200,1,0.8)"
           }
         }),
         Text({
-          text:`
+          text: `
 
           Hello World if you can like to do native like user interface design.
           so you are now right place. you have a better way. NLUI(Native Like User Interface)
           is a javascript framework that create native like web applications.
           
           `,
-          style:{
-            width:"80%",
-            maxWidth:"600px",
-            position:"absolute",
-            bottom:"10px",
-            color:"#000",
-            background:"rgba(200,200,200,0.5)"
+          style: {
+            width: "80%",
+            maxWidth: "600px",
+            position: "absolute",
+            bottom: "10px",
+            color: "#000",
+            background: "rgba(200,200,200,0.5)"
 
           }
         })
@@ -246,9 +269,11 @@ class Home extends Screen {
   }
 }
 
-
+console.log("primary", App.Theme.Colors.primary)
+console.log("secondery", App.Theme.Colors.secondery)
+console.log("text", App.Theme.Colors.text)
 const app = new App({
-  home:Home,
+  home: Home,
   routes: {
     "/NLUI/": Home
   }

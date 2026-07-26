@@ -24,6 +24,10 @@ class _theme{
 
         }
 
+        document.documentElement.style.setProperty("--primary",this.Colors.primary)
+        document.documentElement.style.setProperty("--secondery",this.Colors.secondery)
+        document.documentElement.style.setProperty("--text",this.Colors.text)
+
     }
     set_theme(theme){
         let oldTheme = localStorage.getItem("theme");
@@ -46,6 +50,12 @@ class _theme{
             document.body.style.background = this.Colors.primary
 
         }
+        document.documentElement.style.setProperty("--primary",this.Colors.primary)
+        document.documentElement.style.setProperty("--secondery",this.Colors.secondery)
+        document.documentElement.style.setProperty("--text",this.Colors.text)
+    }
+    currentTheme(){
+        return localStorage.getItem("theme")
     }
 }
 
