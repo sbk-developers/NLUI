@@ -7,7 +7,7 @@ class Home extends Screen {
   config() {
     return {
       title: "NLUI | Native Like User Interface ",
-      favicon: `${baseUrl}/favicon2.png`
+      favicon: `${baseUrl}favicon2.png`
     }
     
   }
@@ -211,7 +211,7 @@ class Home extends Screen {
       style: {
         width: "100%",
         height: "500px",
-        backgroundImage: `url('${baseUrl}/nlui_logo.png')`,
+        backgroundImage: `url('${baseUrl}nlui_logo.png')`,
         backgroundSize: "cover",
         position: "fixed",
         top: "62px",
