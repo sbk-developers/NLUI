@@ -5,7 +5,11 @@ class Screen{
     constructor(){}
     config(){
         /** configure your screen here like title favicon more */
-        return null
+        return {
+            topbar:true,
+            bottomBar:true,
+            drawer:true
+        }
     }
     build(){
 

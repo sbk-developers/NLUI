@@ -1,25 +1,18 @@
 import { Widget } from "../core_widget"
 import { styleProps } from "../styles_props_suggetions"
 
-/** lest create column layout default style */
-const r_style = {
-    display:"flex",
-    flexDirection:"row",
-    gap:"10px",
-    alignItems:"center",
-    justifyContent:"flex-start"
 
-}
 
 class row_layout extends Widget{
     constructor(props){
         //call the parent class
-        super(document.createElement("div"),props,r_style)
+        super(document.createElement("div"),props)
         if(this.props.children){
             for(const child of this.props.children){
                 this.element.appendChild(child.element)
             }
         }
+        this.className = "r_l_default"
 
     }
     addWidget(widget){
@@ -35,7 +28,22 @@ class row_layout extends Widget{
 
 /** create Row function for dont use new keyword */
 
-function Row(props={style:styleProps}){
+function Row(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    children:"",
+    visible:true,
+}){
     // return full column layout
     return new row_layout(props)
 }

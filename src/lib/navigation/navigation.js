@@ -10,22 +10,9 @@ class _top_app_bar {
         this.props = props;
 
         this.nav = Row();
-
-        this.nav.setStyle({
-            height: "60px",
-            width: "100%",
-            position: "sticky",
-            backgroundColor: "var(--secondery)",
-            justifyContent: "space-between",
-            alignItems: "center",
-            display: "flex",
-            top: "0",
-            zIndex: "1000",
-            transition: "background 0.3s ease",
-            color:"var(--text)",
-            ...(props.style || {})
-        });
-
+        this.isLeftClick = false;
+        this.isRightClick = false
+        this.nav.className = "top_app_bar"
         if (props.id) {
             this.id = props.id;
         }
@@ -37,8 +24,8 @@ class _top_app_bar {
                 props.leftIcon,
                 props.leftIconAction
             );
-           
 
+            this.leftIcon.className = "top_left_icon"
             this.nav.addWidget(this.leftIcon);
         }
         
@@ -48,10 +35,10 @@ class _top_app_bar {
 
         if (props.title) {
             this.title = Text();
-
+            this.title.className = "top_title"
             this.title.setStyle({
                 fontSize: "20px",
-                color: "var(--text)",
+                color: "#669966",
                 ...(props.titleStyle || {})
             });
             this.title.media = {
@@ -70,18 +57,7 @@ class _top_app_bar {
         if (props.linkItems) {
             this.links = ListView();
 
-            this.links.setStyle({
-                backgroundColor: "var(--primary)",
-                height: "80%",
-                width: "70%",
-                borderRadius: "5px",
-                marginRight: "5px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                cursor: "default",
-                ...(props.linkStyle || {})
-            });
+           this.links.className = "top_links"
 
             for (const item of props.linkItems) {
                 this.links.addItems(item);
@@ -99,11 +75,7 @@ class _top_app_bar {
             );
                 
             this.nav.addWidget(this.rightIcon);
-            this.rightIcon.media = {
-                "(max-width:480px)":{
-                    display:"none"
-                }
-            }
+            this.rightIcon.className = "top_right_icon"
         }
 
         this.element = this.nav.element;
@@ -128,7 +100,12 @@ class _top_app_bar {
 
         for (const [event, handler] of Object.entries(actions)) {
             button.onEvent(event, handler);
+            this.isLeftClick = !this.isLeftClick
+            this.isRightClick = !this.isRightClick
         }
+        this.isLeftClick = !this.isLeftClick
+        this.isRightClick = !this.isRightClick
+        
 
         return button;
     }
@@ -157,6 +134,10 @@ class _top_app_bar {
     }
     onMount(){}
     onUnmount(){}
+
+    addSlider(widget){
+        document.body.appendChild(widget.element)
+    }
 }
 
 function TopAppBar(props = {}) {

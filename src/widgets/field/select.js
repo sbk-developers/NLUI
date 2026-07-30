@@ -20,6 +20,7 @@ class select extends Widget{
         }
 
         /******************************************* */
+        this.className = "s_field_default"
        
     }
     /** set name to select */
@@ -88,7 +89,23 @@ class option extends Widget{
 
 /** create Option function for dont use new keyword */
 
-function Option(props) {
+function Option(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:String,
+    className:String,
+    name:String,
+    options:Array,
+    value:String,
+}) {
     /** return full option */
 
     return new option(props)
@@ -98,7 +115,23 @@ function Option(props) {
 
 /** create Select function for dont use new keyword */
 
-function Select(props={style:styleProps}) {
+function Select(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    text:"",
+    value:"",
+    visible:true,
+}) {
     /** return full select */
 
     return new select(props)

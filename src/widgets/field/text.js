@@ -9,10 +9,11 @@ class _text extends Widget{
         super(document.createElement("span"),props)
         /** set textContent to text */
 
-        this.element.textContent = this.props.text
+        this.element.textContent = this.props.text;
        
 
         /***************************** */
+        this.className = "t_field_default";
         
     }
    
@@ -29,7 +30,22 @@ class _text extends Widget{
 
 /** create Text function for dont use new keyword */
 
-function Text(props={style:styleProps}){
+function Text(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    text:"",
+    visible:true,
+}){
     /** return full text field */
     
     return new _text(props)

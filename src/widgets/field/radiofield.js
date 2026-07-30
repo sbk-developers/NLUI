@@ -10,6 +10,7 @@ class radio_field extends Widget {
         this.element.type = "radio";
         if (this.props.name) this.element.name = this.props.name;
         this.element.checked = Boolean(this.props.checked);
+        this.className = "rd_field_default"
     }
 
     set checked(val) {
@@ -29,7 +30,23 @@ class radio_field extends Widget {
     }
 }
 
-function RadioField(props ={style:styleProps} ) {
+function RadioField(props ={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    name:"",
+    checked:false,
+    visible:true,
+} ) {
     return new radio_field(props);
 }
 

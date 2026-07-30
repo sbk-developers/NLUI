@@ -2,25 +2,22 @@ import { Widget } from "../core_widget";
 import { styleProps } from "../styles_props_suggetions";
 
 
-const buttonStyle = {
-    padding:"8px 10px",
-    background:"rgba(200,200,200,0.8)",
-    color:"#448899",
-    border:"none",
-    borderRadius:"8px",
-    boxShadow:"0 2px 4px gray"
-}
+
 
 class text_button extends Widget{
 
     constructor(props={}){
         /** call parent class */
         
-        super(document.createElement("button"),props,buttonStyle);
+        super(document.createElement("button"),props);
 
         /** add text to button */
 
         props.text?this.element.textContent = props.text : "";
+        this.className = "t_btn_default";
+        if(props.isSubmit){
+            this.isSubmit = props.isSubmit
+        }
 
     }
 
@@ -32,13 +29,35 @@ class text_button extends Widget{
         this.element.textContent = text;
         this.props.text = text;
     }
+    set isSubmit(v){
+        this.element.type = v;
+    }
+    get isSubmit(){
+        return this.element.type;
+    }
 
 }
 
 
 /** define TextButton function for dont use new keyword */
 
-function TextButton(props={style:styleProps}){
+function TextButton(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    text:"",
+    isSubmit:false,
+    visible:true,
+}){
     return new text_button(props)
 }
 export {TextButton}

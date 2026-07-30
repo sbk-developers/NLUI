@@ -11,6 +11,8 @@ class text_area extends Widget {
         this.element.value = this.props.value || "";
         this.element.rows = this.props.rows || "10";
         this.element.cols = this.props.cols || "5";
+        this.element.name = this.props.name;
+        this.className = "ta_field_default"
 
        
     }
@@ -41,9 +43,34 @@ class text_area extends Widget {
     get value(){
         return this.element.value
     }
+    set name(v){
+        this.element.name =v;
+    }
+    get name(){
+        this.element.name;
+    }
 }
 
-function TextArea(props = {style:styleProps}) {
+function TextArea(props = {
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    name:"",
+    value:"",
+    placeholder:"",
+    rows:"",
+    cols:"",
+    visible:true,
+}) {
     return new text_area(props);
 }
 

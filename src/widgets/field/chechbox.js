@@ -1,21 +1,18 @@
 import { input_field } from "./inputfield";
 import { styleProps } from "../styles_props_suggetions";
 
-const checkboxProps = {
-    id: "",
-    checked: false,
-    disable: false,
-    onEvent: {},
-    style: styleProps
-};
+
 
 class check_box extends input_field {
     constructor(props) {
-        const mergedProps = { ...checkboxProps, ...props };
+        const mergedProps = { ...props };
         super(mergedProps);
 
         this.element.type = "checkbox";
-        this.element.checked = Boolean(this.p.checked);
+        if(props.checked){
+            this.checked = props.checked
+        }
+        this.className = "c_field_default"
     }
 
     set checked(val) {
@@ -27,7 +24,22 @@ class check_box extends input_field {
     }
 }
 
-function CheckBox(props={style:styleProps} ) {
+function CheckBox(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    checked:false,
+    visible:true,
+} ) {
     return new check_box(props);
 }
 

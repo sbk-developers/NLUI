@@ -26,7 +26,7 @@ class range_slider  extends Widget{
      
         this.element.value = this.props.value || ""
 
-        
+        this.className = "rn_field_default"        
 
     }
 
@@ -77,7 +77,26 @@ class range_slider  extends Widget{
 
 /** create RangeSlider function for dont use new keyword */
 
-function RangeSlider(props={style:styleProps}) {
+function RangeSlider(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    min:"",
+    max:"",
+    value:"",
+    step:"",
+    name:"",
+    visible:true,
+}) {
     /** return full range slider */
 
     return new range_slider(props)

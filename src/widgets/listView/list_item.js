@@ -15,6 +15,7 @@ class _list_item extends Widget{
             this.content = props.content
             
         }
+        this.className = "l_i_default"
     }
 
     set text(v){
@@ -34,7 +35,23 @@ class _list_item extends Widget{
     }
 }
 
-function ListItem(props={style:styleProps}){
+function ListItem(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    content:[],
+    text:"",
+    visible:true,
+}){
     return new _list_item(props)
 }
 

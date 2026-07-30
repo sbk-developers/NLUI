@@ -8,15 +8,15 @@ class _theme{
         let oldTheme = localStorage.getItem('theme');
         if(oldTheme === "Dark"){
            
-            this.Colors.primary = "#222";
-            this.Colors.secondery = "#444";
+            this.Colors.primary = "#01082a";
+            this.Colors.secondery = "#333";
             this.Colors.text = "#fff";
             document.body.style.color = this.Colors.text
             document.body.style.background = this.Colors.primary
         }
         if(oldTheme === "Light"){
             
-            this.Colors.primary = "#fff";
+            this.Colors.primary = "#d2d4e1";
             this.Colors.secondery = "#ddd";
             this.Colors.text = "#111"
             document.body.style.color = this.Colors.text
@@ -35,15 +35,15 @@ class _theme{
 
         if(theme === "Dark"){
             localStorage.setItem("theme",theme);
-            this.Colors.primary = "#222";
-            this.Colors.secondery = "#444";
+            this.Colors.primary = "#01082a";
+            this.Colors.secondery = "#333";
             this.Colors.text = "#fff";
             document.body.style.color = this.Colors.text
             document.body.style.background = this.Colors.primary
         }
         if(theme === "Light"){
             localStorage.setItem("theme",theme);
-            this.Colors.primary = "#fff";
+            this.Colors.primary = "#d2d4e1";
             this.Colors.secondery = "#ddd";
             this.Colors.text = "#111"
             document.body.style.color = this.Colors.text

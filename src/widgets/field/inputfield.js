@@ -1,17 +1,11 @@
 import { Widget } from "../core_widget";
 import { styleProps } from "../styles_props_suggetions";
 
-const inputStyle = {
-    border:"none",
-    borderBottom:"1px solid blue",
-    background:"transparent",
-    outline:"none"
-}
 
 
 class input_field extends Widget {
     constructor(props) {
-        super(document.createElement("input"),props,inputStyle)
+        super(document.createElement("input"),props)
 
       
         if(props.type){
@@ -19,6 +13,7 @@ class input_field extends Widget {
         }else{
             this.element.type = "text"
         }
+        this.className = "i_field_default"
       
 
         /** set name to field */
@@ -82,7 +77,26 @@ class input_field extends Widget {
 
 /** create InputField function for dont use new keyword */
 
-function InputField(props ={style:styleProps}) {
+function InputField(props ={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    name:"",
+    type:"",
+    value:"",
+    placeholder:"",
+    accept:"",
+    visible:true,
+}) {
     /** return full input field */
 
     return new input_field(props)

@@ -10,6 +10,7 @@ class _list_view extends Widget{
                 this.element.appendChild(i.element)
             }
         }
+        this.className = "l_v_default"
     }
     set ordered(v){
         if(this.props.ordered === v) return;
@@ -42,7 +43,23 @@ class _list_view extends Widget{
 }
 
 
-function ListView(props={style:styleProps}){
+function ListView(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    ordered:false,
+    items:[],
+    visible:true,
+}){
     return new _list_view(props)
 }
 

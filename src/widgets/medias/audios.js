@@ -22,6 +22,8 @@ class _audio extends Widget{
         if(props.controls){
             props.controls?this.element.controls = true : this.element.controls = false;
         }
+
+        this.className = "a_m_default"
     }
     set source(v){
         this.element.src = v;
@@ -55,7 +57,25 @@ class _audio extends Widget{
 
 /** create Audio function for dont use new keyword */
 
-function Audio(props={style:styleProps}){
+function Audio(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    source:"",
+    autoPlay:false,
+    volume:"",
+    controls:false,
+    visible:true,
+}){
     return new _audio(props)
 }
 

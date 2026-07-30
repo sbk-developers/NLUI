@@ -2,19 +2,12 @@ import { Widget } from "../core_widget";
 import { styleProps } from "../styles_props_suggetions";
 
 
-/** lest create column layout default style */
-const g_style = {
-    display:"grid",
-    
-    gridTemplateRows:'auto',
-    gap:"10px",
-    
-}
+
 
 class grid_layout extends Widget{
     constructor(props){
         //call the parent class
-        super(document.createElement("div"),props,g_style);
+        super(document.createElement("div"),props);
         this._cols = props.cols;
         
         this.element.style.gridTemplateColumns = `repeat(${this._cols},1fr)`;
@@ -23,6 +16,7 @@ class grid_layout extends Widget{
                 this.element.appendChild(child.element)
             }
         }
+        this.className = "g_l_default"
    
     }
     addWidget(widget){
@@ -45,7 +39,23 @@ class grid_layout extends Widget{
 
 /** create Grid function for dont use new keyword */
 
-function Grid(props={style:styleProps}){
+function Grid(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    children:[],
+    cols:"",
+    visible:true,
+}){
     // return full column layout
     return new grid_layout(props)
 }

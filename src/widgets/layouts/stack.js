@@ -12,6 +12,7 @@ class stack_layout extends Widget{
             }
         }
 
+        this.className = "st_l_default"
         /** lest create column layout default style */
         let s_style = {
             display:"flex",
@@ -54,7 +55,22 @@ class stack_layout extends Widget{
 
 /** create Stack function for dont use new keyword */
 
-function Stack(props={style:styleProps}){
+function Stack(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    children:[],
+    visible:true,
+}){
     // return full column layout
     return new stack_layout(props)
 }

@@ -1,9 +1,7 @@
 import { Widget } from "../core_widget";
 import { styleProps } from "../styles_props_suggetions";
 
-const videoStyle = {
-    height:"200px"
-}
+
 class _video extends Widget{
     constructor(props){
         super(document.createElement("video"),props,videoStyle)
@@ -23,6 +21,7 @@ class _video extends Widget{
         if(props.controls){
             props.controls?this.element.controls = true : this.element.controls = false;
         }
+        this.className = "v_m_default"
     }
     set source(v){
         this.element.src = v;
@@ -61,7 +60,26 @@ class _video extends Widget{
 
 /** create Video function for dont use new keyword */
 
-function Video(props={style:styleProps}){
+function Video(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    source:"",
+    autoPlay:false,
+    volume:"",
+    poster:"",
+    controls:false,
+    visible:true,
+}){
     return new _video(props)
 }
 

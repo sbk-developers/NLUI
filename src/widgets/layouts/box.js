@@ -2,23 +2,18 @@ import { Widget } from "../core_widget"
 import { styleProps } from "../styles_props_suggetions"
 
 /** lest create Box layout default style */
-const b_style = {
-    display:"flex",
-    gap:"10px",
-    alignItems:"flex-start",
-    justifyContent:"center"
 
-}
 
 class box_layout extends Widget{
     constructor(props){
         //call the parent class
-        super(document.createElement("div"),props,b_style)
+        super(document.createElement("div"),props)
         if(this.props.children){
             for(const child of this.props.children){
                 this.element.appendChild(child.element)
             }
         }
+        this.className = "b_l_default"
         
     }
 
@@ -34,7 +29,22 @@ class box_layout extends Widget{
 
 /** create Box function for dont use new keyword */
 
-function Box(props={style:styleProps}){
+function Box(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    children:[],
+    visible:true,
+}){
     // return full column layout
     return new box_layout(props)
 }

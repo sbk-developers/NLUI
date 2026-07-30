@@ -1,0 +1,139 @@
+.input-field {
+    background-color: rgba(2, 2, 2,0.1);
+    height: 100%;
+    width: 78%;
+    font-size: 15px;
+    border-radius: 5px;
+    box-shadow: 0 0 0 0 gray;
+    padding-left: 5px;
+    border: none;
+    padding-right: 10px;
+    margin-right: 5px;
+}
+
+.btn {
+    background-color: #ee8848;
+    height: 100%;
+    width: 18%;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 0;
+}
+
+.quick_start_btn {
+    background-color: rgba(200, 255, 200, 0.5);
+}
+
+.suggetBoxOverlay {
+    display: none;
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    inset: 0;
+    top: 60px;
+    align-items: center;
+    justify-content: center;
+    /* z-index: 99999; */
+    background-color: rgba(0, 0, 0 0.5);
+}
+
+.search_sugget_box {
+    height: 500px;
+    width: 50%;
+    margin: 0 auto;
+    display: none;
+    position: fixed;
+    top: 70px;
+    justify-content: center;
+    overflow-y: auto;
+    align-items: flex-start;
+    border-radius: 5px;
+    z-index: 99999;
+    background-color: var(--secondery);
+    padding: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+
+}
+
+.search_sugget_box .s_g_b {
+    width: 95%;
+    max-height: 50px;
+    border: 1px solid var(--text);
+    border-radius: 5px;
+    background-color: var(--primary);
+    transition: all 0.5s;
+    display: grid;
+    /* align-items: center; */
+    justify-content: center;
+    margin: 0 auto;
+    align-items: center;
+    overflow: hidden;
+    padding: 5px;
+    cursor: pointer;
+
+}
+
+.s_g_b:hover {
+    transform: scale(1.02);
+}
+
+.search_title {
+    color: blue;
+    font-size: 22px;
+    text-decoration: underline;
+}
+
+.search_des {
+    color: var(--text);
+    font-size: 15px;
+
+}
+
+.search_sugget_box .search_des {
+    z-index: 99999;
+}
+
+code {
+    background-color: var(--secondery) !important;
+
+    border-radius: 10px;
+    box-shadow: 0 10px 30px gray !important;
+
+}
+
+pre {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.3) !important;
+    width: 100% !important;
+}
+pre:last-child{
+    margin-bottom: 20px;
+}
+
+span,li,h1,h2,h3,h4,h5,h6{
+    margin-top: 10px ;
+   
+    
+}
+.file_name{
+    padding: 15px 20px;
+    background-color: #f3a06c;
+    
+}
+
+
+
+@media (max-width:380px) {
+
+    .search_sugget_box {
+        width: 80%;
+    }
+
+}

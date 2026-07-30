@@ -13,18 +13,13 @@ class scroll_layout extends Widget{
             }
         }
 
-        /** lest create column layout default style */
-        let sc_style = {
-            overflowX: props.x_scroll ? 'auto' : 'hidden',
-            overflowY : props.y_scroll ? 'auto' : 'hideen',
-
+        if(props.x_scroll){
+            this.x_scroll = props.x_scroll
         }
-        /**
-         * @typedef {Object.<string,string>} sc_style
-         */
-    
-
-        Object.assign(this.element.style,sc_style)
+        if(props.y_scroll){
+            this.y_scroll = props.y_scroll
+        }
+        this.className = "sc_l_default"
 
 
     }
@@ -45,6 +40,9 @@ class scroll_layout extends Widget{
         this.props.y_scroll = v?true:false;
         this.element.style.overflowY = v?'auto':'hidden';
     }
+    get y_scroll(){
+        return this.props.y_scroll
+    }
     addWidget(widget){
         this.element.appendChild(widget.element);
         widget.onMount()
@@ -60,7 +58,24 @@ class scroll_layout extends Widget{
 
 /** create ScrollView function for dont use new keyword */
 
-function ScrollView(props={style:styleProps}){
+function ScrollView(props={
+    style: styleProps,
+    hover: styleProps,
+    media: {
+        String: styleProps
+    },
+    active: styleProps,
+    focus: styleProps,
+    animation: {
+        keyframes: styleProps
+    },
+    id:"",
+    className:"",
+    children:[],
+    x_scroll:false,
+    y_scroll:true,
+    visible:true,
+}){
     // return full column layout
     return new scroll_layout(props)
 }

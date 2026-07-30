@@ -26,8 +26,14 @@ import { ListView } from "./widgets/listView/list_view";
 // import {Theme} from './core/themes/theme';
 import { Colors } from "./lib/color/color_list";
 import { Toggle } from "./lib/toggle";
+import Request from "./lib/requests/requests";
+import {Form} from './widgets/forms/form'
+import {WebView} from "./widgets/web_view/web_view"
+import {CustomWidget} from './widgets/coustom_widget'
+import PushNotify from "./lib/push_notification/push_noti";
+import Link from "./widgets/links/link";
 
-export {App,Screen,Text,TextArea,TextButton,TopAppBar,IconButton,Icons,Image,InputField,CheckBox,RadioField,RangeSlider,Row,ScrollView,Select,Grid,Box,Stack,Column,ListItem,ListView,Navigator,Video,Audio,Colors,Toggle}
+export {App,Screen,Text,TextArea,TextButton,TopAppBar,IconButton,Icons,Image,InputField,CheckBox,RadioField,RangeSlider,Row,ScrollView,Select,Grid,Box,Stack,Column,ListItem,ListView,Navigator,Video,Audio,Colors,Toggle,Request,Form,WebView,CustomWidget,PushNotify,Link}
 
 
 
