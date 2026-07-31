@@ -131,6 +131,7 @@ function Select(props={
     text:"",
     value:"",
     visible:true,
+    onEvent:{},
 }) {
     /** return full select */
 

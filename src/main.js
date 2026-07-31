@@ -18,7 +18,7 @@ import { Text } from "./widgets/field/text";
 import {InputField} from './widgets/field/inputfield'
 import {CheckBox} from './widgets/field/chechbox'
 import {RadioField} from './widgets/field/radiofield'
-import {RangeSlider} from './widgets/field/rangeSilder'
+import {RangeSlider} from './widgets/field/rangeSlider'
 import {Select} from './widgets/field/select'
 import {TextArea} from './widgets/field/textarea'
 import { ListItem } from "./widgets/listView/list_item";
@@ -32,8 +32,9 @@ import {WebView} from "./widgets/web_view/web_view"
 import {CustomWidget} from './widgets/coustom_widget'
 import PushNotify from "./lib/push_notification/push_noti";
 import Link from "./widgets/links/link";
+import Switch from "./widgets/field/switch";
 
-export {App,Screen,Text,TextArea,TextButton,TopAppBar,IconButton,Icons,Image,InputField,CheckBox,RadioField,RangeSlider,Row,ScrollView,Select,Grid,Box,Stack,Column,ListItem,ListView,Navigator,Video,Audio,Colors,Toggle,Request,Form,WebView,CustomWidget,PushNotify,Link}
+export {App,Screen,Text,TextArea,TextButton,TopAppBar,IconButton,Icons,Image,InputField,CheckBox,RadioField,RangeSlider,Row,ScrollView,Select,Grid,Box,Stack,Column,ListItem,ListView,Navigator,Video,Audio,Colors,Toggle,Request,Form,WebView,CustomWidget,PushNotify,Link,Switch}
 
 
 

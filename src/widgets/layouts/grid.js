@@ -55,6 +55,7 @@ function Grid(props={
     children:[],
     cols:"",
     visible:true,
+    onEvent:{},
 }){
     // return full column layout
     return new grid_layout(props)

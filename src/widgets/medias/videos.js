@@ -79,6 +79,7 @@ function Video(props={
     poster:"",
     controls:false,
     visible:true,
+    onEvent:{},
 }){
     return new _video(props)
 }

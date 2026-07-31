@@ -44,6 +44,7 @@ function Box(props={
     className:"",
     children:[],
     visible:true,
+    onEvent:{},
 }){
     // return full column layout
     return new box_layout(props)

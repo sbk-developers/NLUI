@@ -1,4 +1,4 @@
-import { Row,Link,IconButton,Icons,Text } from "../../src/main";
+import { Row,Link,IconButton,Icons,Text,Switch } from "../../src/main";
 
 function Footer(){
     const footer = Row({
@@ -8,11 +8,14 @@ function Footer(){
             backgroundColor:"rgba(0,0,0,0.1)",
             display:"grid",
             justifyContent:"center",
-            marginBottom:"50px",
+            // marginBottom:"50px",
             marginTop:"20px",
             borderRadius:"8px",
             gap:'10px',
-            padding:"8px"
+            padding:"8px",
+            position:"relative",
+            bottom:"50px"
+            
 
             
         }
@@ -22,6 +25,10 @@ function Footer(){
     const copyRight = Text()
     copyRight.html = "&copy SBK Developer. All rights reserved where applicable Released under the MIT License."
     footer.addWidget(copyRight)
+
+   
+
+
     let github = Link({
         text:"Github",
         source:"https://www.github.com/sbk-developers/nlui",
@@ -29,6 +36,8 @@ function Footer(){
             color:"blue"
         }
     })
+
+    
     footer.addWidget(github)
 
     let npm = Link({
@@ -57,6 +66,9 @@ function Footer(){
 
     footer.addWidget(report)
     footer.addWidget(changelog)
+
+
+    
 
     return footer
 }

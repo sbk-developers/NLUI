@@ -50,25 +50,3 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  publish:
-    needs: deploy
-    runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-
-    permissions:
-      contents: read
-      id-token: write
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
-
-      - run: npm install
-
-      - run: npm publish --provenance --access publicpublic

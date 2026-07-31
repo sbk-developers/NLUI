@@ -75,6 +75,7 @@ function Audio(props={
     volume:"",
     controls:false,
     visible:true,
+    onEvent:{},
 }){
     return new _audio(props)
 }

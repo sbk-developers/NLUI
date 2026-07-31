@@ -96,6 +96,7 @@ function InputField(props ={
     placeholder:"",
     accept:"",
     visible:true,
+    onEvent:{},
 }) {
     /** return full input field */
 

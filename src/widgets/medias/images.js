@@ -47,6 +47,7 @@ function Image(props={
     className:"",
     source:"",
     visible:true,
+    onEvent:{},
 }){
     return new _image(props)
 }

@@ -75,6 +75,7 @@ function ScrollView(props={
     x_scroll:false,
     y_scroll:true,
     visible:true,
+    onEvent:{},
 }){
     // return full column layout
     return new scroll_layout(props)

@@ -70,6 +70,7 @@ function TextArea(props = {
     rows:"",
     cols:"",
     visible:true,
+    onEvent:{},
 }) {
     return new text_area(props);
 }

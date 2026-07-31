@@ -43,6 +43,7 @@ function Link(props={
     className:"",
     text:"",
     source:"",
+    onEvent:{},
 }){
     return new __link(props);
 }

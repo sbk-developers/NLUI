@@ -5,6 +5,7 @@ import database from './database.json'
 import { QuickStart } from './pages/quick_start'
 import Footer from './footer';
 import { Installations } from './pages/installation';
+import { CreateApp } from './pages/create_app';
 
 
 const baseUrl = import.meta.env.BASE_URL
@@ -254,7 +255,13 @@ function topNav() {
           ListItem({
             text: "Creating a NLUI app",
             style: listItemStyle,
-            hover: listItemHover
+            hover: listItemHover,
+            onEvent:{
+              click(){
+                Navigator.push("/create_app");
+                topBar.leftIcon.click()
+              }
+            }
           })
         ]
       })
@@ -462,6 +469,7 @@ const app = new App({
     "/search": Search_result,
     "/quick_start": QuickStart,
     "/installation":Installations,
+    "/create_app":CreateApp,
   },
   top: tt.topBar,
   sideDrawer: tt.slider,

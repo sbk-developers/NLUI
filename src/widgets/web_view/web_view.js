@@ -97,6 +97,7 @@ function WebView(props = {
     id:"",
     className:"",
     visible:true,
+    onEvent:{},
 
 }) {
 

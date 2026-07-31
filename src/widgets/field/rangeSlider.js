@@ -96,6 +96,7 @@ function RangeSlider(props={
     step:"",
     name:"",
     visible:true,
+    onEvent:{},
 }) {
     /** return full range slider */
 

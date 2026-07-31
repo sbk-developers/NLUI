@@ -51,6 +51,7 @@ function ListItem(props={
     content:[],
     text:"",
     visible:true,
+    onEvent:{},
 }){
     return new _list_item(props)
 }

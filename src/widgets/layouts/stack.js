@@ -70,6 +70,7 @@ function Stack(props={
     className:"",
     children:[],
     visible:true,
+    onEvent:{},
 }){
     // return full column layout
     return new stack_layout(props)

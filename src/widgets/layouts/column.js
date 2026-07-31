@@ -45,6 +45,7 @@ function Column(props={
     className:"",
     children:[],
     visible:true,
+    onEvent:{},
 }){
     // return full column layout
     return new column_layout(props)

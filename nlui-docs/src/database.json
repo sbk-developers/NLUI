@@ -18,6 +18,11 @@
         "title":"installation NLUI",
         "description":"install nlui in a few nminutes",
         "example":"installation.md"
+    },
+    {
+        "title":"create nlui app",
+        "description":"creating a nlui applications",
+        "example":"create_app.md"
     }
   
 ]

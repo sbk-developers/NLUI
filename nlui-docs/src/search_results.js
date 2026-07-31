@@ -1,4 +1,4 @@
-import { App, Text, TextButton, IconButton, Icons, Image, InputField, TopAppBar, TextArea, RadioField, RangeSlider, Row, Screen, ScrollView, Select, Stack, Box, Colors, Column, ListView, ListItem, Toggle, Navigator,Request, PushNotify } from 'nlui'
+import { App, Text, TextButton, IconButton, Icons, Image, InputField, TopAppBar, TextArea, RadioField, RangeSlider, Row, Screen, ScrollView, Select, Stack, Box, Colors, Column, ListView, ListItem, Toggle, Navigator,Request, PushNotify ,Switch} from 'nlui'
 import database from './database.json';
 import { marked } from 'marked'
 import hljs from 'highlight.js'
@@ -20,7 +20,7 @@ export class Search_result extends Screen {
 
         App.setTitle(`NLUI | ${result[0].title}`)
 
-  
+        var switchS = Switch()
 
         const body = ScrollView({ y_scroll: true })
         body.setStyle({
@@ -81,7 +81,9 @@ export class Search_result extends Screen {
           
 
         });
+        body.addWidget(switchS)
         body.addWidget(coex);
+        
         body.addWidget(Footer())
 
         return body

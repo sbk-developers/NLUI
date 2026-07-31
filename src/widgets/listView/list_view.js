@@ -59,6 +59,7 @@ function ListView(props={
     ordered:false,
     items:[],
     visible:true,
+    onEvent:{},
 }){
     return new _list_view(props)
 }

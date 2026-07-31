@@ -116,6 +116,7 @@ function Form(props={
     id:"",
     className:"",
     visible:true,
+    onEvent:{},
 }){
     return new _form(props)
 }

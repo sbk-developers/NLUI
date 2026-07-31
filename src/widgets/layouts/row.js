@@ -43,6 +43,7 @@ function Row(props={
     className:"",
     children:"",
     visible:true,
+    onEvent:{},
 }){
     // return full column layout
     return new row_layout(props)

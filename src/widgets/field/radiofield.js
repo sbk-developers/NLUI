@@ -46,6 +46,7 @@ function RadioField(props ={
     name:"",
     checked:false,
     visible:true,
+    onEvent:{},
 } ) {
     return new radio_field(props);
 }

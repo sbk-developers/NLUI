@@ -45,6 +45,7 @@ function Text(props={
     className:"",
     text:"",
     visible:true,
+    onEvent:{},
 }){
     /** return full text field */
     

@@ -39,6 +39,7 @@ function CheckBox(props={
     className:"",
     checked:false,
     visible:true,
+    onEvent:{},
 } ) {
     return new check_box(props);
 }
