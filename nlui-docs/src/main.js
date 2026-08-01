@@ -8,7 +8,7 @@ import { Installations } from './pages/installation';
 import { CreateApp } from './pages/create_app';
 
 
-const baseUrl = import.meta.env.BASE_URL
+const baseUrl = location.host + import.meta.env.BASE_URL
 
 const suggetBoxOverlay = Box()
 suggetBoxOverlay.className = "suggetBoxOverlay"
@@ -356,7 +356,7 @@ class Home extends Screen {
   config() {
     return {
       title: "NLUI | Native Like User Interface ",
-      favicon: `${baseUrl}favicon2.png`,
+      favicon: `favicon2.png`,
       topBar: true,
       links: [
         { rel: "stylesheets", href: "./style.css" }
@@ -388,7 +388,7 @@ class Home extends Screen {
       },
       children: [
         Image({
-          source: `${baseUrl}/nlui_logo.png`,
+          source: `nlui_logo.png`,
           style:{
             height:"180px"
           }
@@ -422,7 +422,7 @@ class Home extends Screen {
           }
         }),
           Image({
-          source:`${baseUrl}/ui_logo.png`,
+          source:`ui_logo.png`,
           style:{
          
             width:"80%",
@@ -451,7 +451,7 @@ class Home extends Screen {
       ]
     })
 
-
+console.log(baseUrl)
     body.addWidget(Footer())
 
     // body.addWidget(suggetBox)
@@ -461,7 +461,7 @@ class Home extends Screen {
 
 const tt = topNav()
 
-Navigator.configBasePath({ base: "/NLUI/" })
+Navigator.configBasePath({ base: "/" })
 const app = new App({
   home: Home,
   routes: {

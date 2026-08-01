@@ -7,7 +7,7 @@
 
 ## Getting Started
 
-- Follow the documentation at [NLUI Doc](https://sbk-developers.github.io/NLUI)
+- Follow the documentation at [NLUI Doc](https://nlui.vercel.app)
 
 ## Features
 

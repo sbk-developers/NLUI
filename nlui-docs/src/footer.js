@@ -58,7 +58,7 @@ function Footer(){
     })
     let changelog = Link({
         text:"ChangeLog",
-        source:"NLUI/changelog",
+        source:"/changelog",
         style:{
             color:"blue"
         }

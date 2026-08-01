@@ -45,7 +45,7 @@ btn.text = "click";
 - 2 id 
 - note id you can use all of nlui widgets
 - note this id is  not html id so you can't use<snap style="color:red;"> document.getElementById(id)  </snap>
-- more details go [id in nlui](nlui_id)
+- more details go [id in nlui](/nlui_id)
 
 ##### <snap style="color:#559955">Example </snap> 
 ```js
